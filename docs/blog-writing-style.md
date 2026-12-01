@@ -27,6 +27,7 @@ I want my articles to sound like an intelligent person working through an idea w
 - Minimize unnecessary commas but prioritize grammatical clarity. Articles can use more punctuation than my social media posts.
 - Never use em dashes.
 - Don't begin sentences with conjunctions such as "And", "But" or "So". Connect those thoughts to the preceding sentence instead.
+- Start with question words such as “what,” “where” or “how” only when asking a question. This applies to section labels as well as sentences.
 - Generally avoid starting a sentence with "That". Name the subject or connect the thought to the preceding sentence.
 - Avoid "move", "moves", "sits" and "lands". Use a verb that says what actually happens.
 - Avoid “interesting” in article prose and descriptions. It makes me sound like a passive third-party observer when I work in this industry and these issues are pertinent to my work. Write from that involvement: explain what the developments change about the work or the decisions involved. Convey this through specific analysis, without adding a credentials paragraph or inventing experiences.

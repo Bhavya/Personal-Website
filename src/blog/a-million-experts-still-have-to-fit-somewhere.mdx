@@ -1,0 +1,28 @@
+---
+title: "A million experts still have to fit somewhere"
+description: "Sparse models reduce the computation used for each token, but active parameter counts leave out much of the work involved in serving them."
+tags:
+  - AI
+  - Infrastructure
+date: "2026-11-30"
+---
+
+Sparxity [**announced its Series A on November 10**](https://www.sparxity.ai/blog/sparxity-closes-series-a-total-funding-90m), bringing the team’s total funding to US$90 million. It’s building chips for models that select small groups of parameters as they run. The company is targeting up to 44 times faster inference on ultra-sparse models with its next generation of chips. I want to know what happens when those chips have to serve several requests at once. A model may do very little arithmetic per token and still spend a lot of time fetching weights.
+
+***Expert selection***
+
+In mixture-of-experts models, a router selects which expert networks process each token. You can add experts without asking the model to run all of them on every token. Researchers were already dealing with the cost of sending tokens to different experts in the [**2021 Switch Transformers paper**](https://arxiv.org/abs/2101.03961).
+
+In [**Mixture of A Million Experts**](https://arxiv.org/html/2407.04153v1), published in 2024, each PEER expert has one hidden neuron. The router selects a small subset from more than a million of these experts, and the layer combines their outputs. To find them, the router searches two smaller sets of keys and pairs up the best matches. Scoring every expert for every token would make the search itself expensive.
+
+***Weight storage and access***
+
+Say we have a model with 100 billion parameters at 16 bits each, of which it uses ten billion per token. The weights alone take about 200 GB in decimal units. Even though ten billion parameters would take only 20 GB at that precision, the next token might ask for a different set.
+
+We could split the weights across accelerators or keep some in host memory. Either way, where we put them determines how far they have to travel when the router selects them. Quantizing the weights reduces the storage requirement, and we still have to leave memory for the requests we’re serving. Even if the weights all fit on accelerators, fetching small pieces from scattered addresses is harder to do efficiently than reading a large contiguous block for a matrix multiply.
+
+***Expert scheduling and memory access***
+
+The authors of the [**February 2026 OmniMoE paper**](https://arxiv.org/html/2602.05711v1) group tokens by the experts they require so they can reuse the weights they’ve fetched. In the authors’ comparison at 4,096 tokens, OmniMoE took 6.7 milliseconds against PEER’s 73 milliseconds, with roughly comparable active parameter counts. The benchmark used a 200-million-parameter backbone, and the paper describes an evaluation setup with eight A100s. Those timings are specific to the benchmark, but the gap is a good reason to look at scheduling before attributing serving speed to the chip.
+
+For a deployment, I want to know how many requests the machines can serve at the quality and latency we require. Better scheduling on existing accelerators may be enough. If the service still spends most of its time waiting on scattered reads, that’s a much better reason to try specialized hardware than the number of parameters the router happens to select.
