@@ -1,0 +1,65 @@
+---
+title: "Non-autoregressive decision models for agent moderation"
+description: "Direct prediction and probability calibration for agent moderation, with Laya’s open-source implementation as a concrete example."
+tags:
+  - AI
+  - Infrastructure
+  - Security
+date: "2026-11-07"
+---
+
+AI use is growing quickly across healthcare and financial services, where mistakes affect people’s access to care or their money. Banks already handle [**hundreds of millions of customer interactions through AI assistants**](https://www.nasdaq.com/press-release/bofa-ai-and-digital-innovations-fuel-30-billion-client-interactions-2026-03-10), and [**healthcare providers are incorporating AI into more of their daily work**](https://www.ama-assn.org/press-center/ama-press-releases/ama-ai-usage-among-doctors-doubles-confidence-technology-grows). Before these systems change appointments or update accounts, the institutions operating them have to verify that customers authorized those changes.
+
+Healthcare providers and financial institutions have to check whether agents are doing what customers actually asked for and following the rules that apply. Those checks take time and compute, especially if another language model generates a response for every proposed action. Non-autoregressive decision models skip that output generation and score the possible answers directly. For moderation, though, they still have to handle missing or conflicting evidence reliably enough to determine whether an action should proceed.
+
+***Direct prediction without autoregressive decoding***
+
+Autoregressive language models generate output tokens sequentially, conditioning each one on the context and previously generated tokens. Returning short labels or constrained JSON keeps those responses brief, but the models still decode an output sequence.
+
+With decision models like Laya, we supply questions and candidate answers, and the model scores those answers directly. For appointment cancellations, the question could ask whether patients authorized the proposed changes. Binary questions return probabilities, while choice questions return distributions over the supplied alternatives.
+
+The input still passes through multiple neural-network layers, so there’s plenty of computation involved. Answering simply doesn’t require generating a sequence of tokens that depend on one another.
+
+Classification itself is well established. The language-defined interface lets us supply questions and answer sets at request time without training separate fixed-label classifiers for every task.
+
+***Laya as an open-source architecture example***
+
+**GitHub repository: [github.com/NandhaKishorM/laya](https://github.com/NandhaKishorM/laya)**
+
+I’m using Laya here because we can inspect its open-source implementation and follow the computation through to the predictions. Its English model uses a bidirectional ModernBERT encoder, which builds contextual representations using information before and after each token. [**The ModernBERT paper covers the encoder’s design and evaluation**](https://arxiv.org/abs/2412.13663).
+
+Laya combines the state with a question and its candidate answers, assigning marker positions to the options. Additional transformer layers process the representations, then a scoring network assigns logits to the markers. Applying softmax converts those logits into probabilities for each question.
+
+The SDK constructs structured responses from these numerical predictions, so there’s no generated JSON to parse. Including candidate descriptions in the input also lets us change the answer sets without replacing the output layer, although we still require domain-specific evaluation to establish whether those predictions are accurate.
+
+***Structured classification and deterministic handling***
+
+Patients saying their appointments have disappeared might have bookings that never completed, or confirmed bookings that aren’t appearing in the portal. Given their messages and records retrieved from the scheduling system, the model could classify those issues as `booking_not_created` or `portal_display_mismatch`.
+
+We can then map validated categories to defined workflows. Missing bookings require checking whether attempted reservations succeeded before trying again, while display mismatches require reconciling the portal with existing bookings. Different descriptions from patients don’t require interpreting freshly generated explanations every time.
+
+The workflow mapping is deterministic, but the classifications are predictions. Selecting labels doesn’t establish the underlying causes, and conflicting records require further investigation before the application commits to diagnoses.
+
+***Probability calibration and decision thresholds***
+
+Laya’s [**model card describes reinforcement learning with proper scoring rules**](https://huggingface.co/convaiinnovations/laya#training), which reward the full predicted distributions rather than just whether the highest-probability answers are correct. Under the scoring rule’s assumptions, reporting the true distribution maximizes expected reward.
+
+We still have to check calibration in deployment. If predictions assigned 90% confidence are correct only 70% of the time on representative examples, a 90% threshold is much less protective than it sounds. Laya’s documentation acknowledges calibration limits and the importance of domain specialization.
+
+Skipping text generation eliminates malformed generated responses, but incorrect classifications remain possible. Truncating inputs might discard evidence required for the decision, and misleading tool responses might distort the evidence the model receives.
+
+***The model’s role in moderation***
+
+For the scheduling workflow, the proposed use is to flag cancellations that exceed patients’ requests before the operations run. The application would pause execution and ask for clarification, with its policy determining whether those actions proceed. Laya supplies the predictions; implementing this moderation behaviour requires application logic around it.
+
+Permission checks and exact limits require enforcement outside the model too. The reviewer must also receive evidence beyond the acting agents’ own accounts of their behaviour, or it may confidently endorse misleading summaries.
+
+Using direct prediction for repeated semantic checks still requires evidence that the models answer the relevant questions reliably. For uncertain answers, the application’s policy must determine whether to pause execution or ask for clarification.
+
+***Token costs and routing***
+
+Later development tests compared Laya with Qwen3-1.7B on 48 synthetic cases. With the same added instructions, Laya generated no output tokens, while Qwen averaged about 553 per decision with thinking enabled. Qwen also matched the reference decisions in 36 cases, compared with Laya’s 24. These are small, provisional development results, and Laya still processes the inputs, so zero generated tokens doesn’t mean zero compute cost.
+
+Non-autoregressive models remain a promising option for guardrails, including routing actions to more capable reviewers when the decisions require additional reasoning. Handling well-defined checks directly could reduce how often those reviewers have to run, provided the first stage reliably recognizes cases that require further review. The current Laya results don’t establish that reliability: it missed every case requiring clarification or escalation.
+
+Further testing should measure the cost and decision quality of the complete routing workflow. The potential savings depend on how much work the first stage safely handles, and whether it sends the difficult cases to reviewers equipped to resolve them.
