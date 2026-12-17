@@ -103,7 +103,7 @@ const personStructuredData = {
     image: `${BASE_URL}/images/profile.png`,
     description,
     disambiguatingDescription:
-        'Founder of Democratized AI Foundry and angel investor based in the San Francisco Bay Area. Previously at Chime, Cocoon, Amazon, Microsoft, and Facebook.',
+        'Founder of Democratized AI Foundry and angel investor based in the San Francisco Bay Area. Spent five years at Chime, mostly managing platform and infrastructure teams in Engineering Services. Previously at Cocoon, Amazon, Microsoft, and Facebook.',
     jobTitle: ['Founder', 'Angel investor'],
     homeLocation: {
         '@type': 'Place',
@@ -142,6 +142,8 @@ const personStructuredData = {
     ],
     knowsAbout: [
         'Fintech infrastructure',
+        'Platform infrastructure',
+        'Event pipelines',
         'Distributed systems',
         'Developer platforms',
         'Payments',
