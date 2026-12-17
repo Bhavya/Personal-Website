@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bhavyakashyap.com/sitemap.xml
+Sitemap: https://www.bhavyakashyap.com/sitemap.xml

@@ -4,21 +4,25 @@ Bhavya Kashyap's personal website.
 
 ## About
 
-Bhavya has worked across software engineering, product, and engineering leadership, with a focus on infrastructure, platforms, developer systems, and fintech. Her background includes Chime, Cocoon, Amazon, Microsoft, and Facebook.
+Bhavya Kashyap is a founder and angel investor in the San Francisco Bay Area. She founded Democratized AI Foundry, a guide to open-source AI, and invests through Mithuna Capital.
+
+She previously worked at Chime, Cocoon, Amazon, Microsoft, and Facebook. She spent five years at Chime and left in 2026. Most of her time there was in Engineering Services, managing teams that worked on developer tooling, frameworks, and cloud infrastructure. She also managed teams in Financial Platform and Banking Products.
+
+She studied computer engineering at the University of Waterloo and has an MBA from UC Berkeley Haas.
 
 She writes about technology, systems, AI, startups, payments, and other subjects she is curious about.
 
 ## Main pages
 
-- Home: https://bhavyakashyap.com/
-- Writing: https://bhavyakashyap.com/blog/
-- Links: https://bhavyakashyap.com/links/
+- Home: https://www.bhavyakashyap.com/
+- Writing: https://www.bhavyakashyap.com/blog
+- Links: https://www.bhavyakashyap.com/links
+- LinkedIn: https://www.linkedin.com/in/bhavya-kashyap/
+- Democratized AI Foundry: https://www.daifoundry.com/
 - Mithuna Capital: https://www.mithuna.capital/
-- Settlement: https://www.withsettlement.com/
 - DealMemo: https://trydealmemo.so/
 
 ## Current projects
 
-- Settlement: reliable execution for AI agents that can move money and take real-world actions.
 - DealMemo (https://trydealmemo.so/): a lightweight diligence tool for angel investors.
 - Embermere: a cosy narrative game about ghosts, small towns, and secrets.

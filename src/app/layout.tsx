@@ -1,5 +1,5 @@
 import { ThemeProvider } from '@/components/theme-provider'
-import { BASE_URL } from '@/config'
+import { BASE_URL, PERSON_ID } from '@/config'
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import { ReactNode } from 'react'
@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 const title = 'Bhavya Kashyap'
 const description =
-    'Personal site of Bhavya Kashyap. Writing and projects spanning technology, infrastructure, AI, fintech, games, and other interests.'
+    'Personal site of Bhavya Kashyap, a founder and angel investor in the San Francisco Bay Area. Writing and projects on fintech infrastructure, AI, books, games, and other interests.'
 
 export const metadata: Metadata = {
     metadataBase: new URL(BASE_URL),
@@ -24,7 +24,8 @@ export const metadata: Metadata = {
     keywords: [
         'Bhavya Kashyap',
         'technology',
-        'engineering leadership',
+        'San Francisco Bay Area',
+        'angel investor',
         'infrastructure',
         'developer platforms',
         'fintech',
@@ -96,24 +97,57 @@ export const viewport: Viewport = {
 const personStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': PERSON_ID,
     name: 'Bhavya Kashyap',
     url: BASE_URL,
     image: `${BASE_URL}/images/profile.png`,
+    description,
+    disambiguatingDescription:
+        'Founder of Democratized AI Foundry and angel investor based in the San Francisco Bay Area. Previously at Chime, Cocoon, Amazon, Microsoft, and Facebook.',
+    jobTitle: ['Founder', 'Angel investor'],
+    homeLocation: {
+        '@type': 'Place',
+        name: 'San Francisco Bay Area, California',
+    },
+    alumniOf: [
+        {
+            '@type': 'CollegeOrUniversity',
+            name: 'University of Waterloo',
+            url: 'https://uwaterloo.ca',
+        },
+        {
+            '@type': 'CollegeOrUniversity',
+            name: 'University of California, Berkeley, Haas School of Business',
+            url: 'https://haas.berkeley.edu',
+        },
+    ],
+    worksFor: [
+        {
+            '@type': 'Organization',
+            name: 'Democratized AI Foundry',
+            url: 'https://www.daifoundry.com/',
+            founder: { '@id': PERSON_ID },
+        },
+        {
+            '@type': 'Organization',
+            name: 'Mithuna Capital',
+            url: 'https://www.mithuna.capital/',
+        },
+    ],
     sameAs: [
         'https://www.linkedin.com/in/bhavya-kashyap/',
         'https://github.com/Bhavya',
         'https://x.com/bhavbhavbhav',
         'https://www.tiktok.com/@madebybhavya',
-        'https://www.mithuna.capital/',
     ],
     knowsAbout: [
-        'Software engineering',
-        'Engineering leadership',
-        'Infrastructure',
+        'Fintech infrastructure',
+        'Distributed systems',
         'Developer platforms',
-        'Fintech',
-        'AI systems',
-        'Startups',
+        'Payments',
+        'AI agents',
+        'Open-source AI',
+        'Angel investing',
     ],
 }
 

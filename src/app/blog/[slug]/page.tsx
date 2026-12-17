@@ -1,6 +1,6 @@
 import { Layout } from '@/components/layout'
 import { ShareButton } from '@/components/share-button'
-import { BASE_URL } from '@/config'
+import { BASE_URL, PERSON_ID } from '@/config'
 import { getBlogData, getBlogList } from '@/lib/blog'
 import dayjs from 'dayjs'
 import type { Metadata } from 'next'
@@ -70,6 +70,7 @@ const BlogPostPage = async ({ params }: BlogPostPageProps) => {
         ...(preview ? { image: preview } : {}),
         author: {
             '@type': 'Person',
+            '@id': PERSON_ID,
             name: 'Bhavya Kashyap',
             url: BASE_URL,
         },
