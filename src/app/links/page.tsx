@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const links = [
     { label: 'Website', href: '/', internal: true },
     { label: 'Writing', href: '/blog', internal: true },
-    { label: 'DealMemo', href: 'https://trydealmemo.so/' },
+    { label: 'DealMemo', href: 'https://trydealmemo.co/' },
     { label: 'Mithuna Capital', href: 'https://www.mithuna.capital/' },
 ]
 

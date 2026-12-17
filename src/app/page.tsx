@@ -6,7 +6,7 @@ import NextLink from 'next/link'
 const currentProjects = [
     {
         name: 'DealMemo',
-        url: 'https://trydealmemo.so/',
+        url: 'https://trydealmemo.co/',
         description:
             'I’m building a lightweight diligence tool for angels to turn deal materials into a structured memo quickly.',
     },

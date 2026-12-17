@@ -34,10 +34,10 @@ The blog also covers AI, fintech, books, culture, and other interests.
 - LinkedIn: https://www.linkedin.com/in/bhavya-kashyap/
 - Democratized AI Foundry: https://www.daifoundry.com/
 - Mithuna Capital: https://www.mithuna.capital/
-- DealMemo: https://trydealmemo.so/
+- DealMemo: https://trydealmemo.co/
 
 ## Current projects
 
 - Democratized AI Foundry (https://www.daifoundry.com/): a guide to open-source AI.
-- DealMemo (https://trydealmemo.so/): a lightweight diligence tool for angel investors.
+- DealMemo (https://trydealmemo.co/): a lightweight diligence tool for angel investors.
 - Embermere: a cosy narrative game about ghosts, small towns, and secrets.
