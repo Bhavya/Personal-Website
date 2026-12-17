@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 const title = 'Bhavya Kashyap'
 const description =
-    'Bhavya Kashyap works on financial infrastructure and enterprise AI. She managed platform teams at Chime, including one handling about 13 billion events a day.'
+    'Personal site of Bhavya Kashyap. Writing and projects spanning technology, infrastructure, AI, fintech, games, and other interests.'
 
 export const metadata: Metadata = {
     metadataBase: new URL(BASE_URL),
@@ -24,11 +24,7 @@ export const metadata: Metadata = {
     keywords: [
         'Bhavya Kashyap',
         'technology',
-        'San Francisco Bay Area',
-        'enterprise AI',
-        'financial infrastructure',
-        'payments',
-        'AI agents',
+        'infrastructure',
         'developer platforms',
         'fintech',
         'AI',
@@ -103,9 +99,8 @@ const personStructuredData = {
     name: 'Bhavya Kashyap',
     url: BASE_URL,
     image: `${BASE_URL}/images/profile.png`,
-    description,
     disambiguatingDescription:
-        'Works on financial infrastructure and enterprise AI in the San Francisco Bay Area. Spent five years at Chime, mostly managing the platform and infrastructure teams that supported its engineering organization. Previously worked on Windows storage and file systems at Microsoft and on platforms for Last Mile and Alexa at Amazon. Founder of Democratized AI Foundry.',
+        'Based in the San Francisco Bay Area. Spent five years at Chime, mostly managing the platform and infrastructure teams that supported its engineering organization. Previously worked on Windows storage and file systems at Microsoft and on platforms for Last Mile and Alexa at Amazon. Founder of Democratized AI Foundry.',
     jobTitle: 'Founder, Democratized AI Foundry',
     homeLocation: {
         '@type': 'Place',
@@ -143,14 +138,11 @@ const personStructuredData = {
         'https://www.tiktok.com/@madebybhavya',
     ],
     knowsAbout: [
-        'Financial infrastructure',
-        'Enterprise AI',
+        'Infrastructure',
         'Enterprise platforms',
-        'Payments',
-        'AI agents in banking',
-        'Agent identity and authorization',
-        'Platform infrastructure',
         'Distributed systems',
+        'Developer platforms',
+        'Fintech',
         'Open-source AI',
     ],
 }
