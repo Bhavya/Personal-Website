@@ -34,7 +34,7 @@ const HomePage = async () => {
     const selected = selectedPosts.flatMap((slug) => allPosts.filter((post) => post.slug === slug))
     const latest = allPosts.filter((post) => !selectedPosts.includes(post.slug)).slice(0, 3)
     const writing = [
-        { label: 'Payments and AI agents', posts: selected },
+        { label: 'AI agents in financial services', posts: selected },
         { label: 'Latest', posts: latest },
     ].filter((group) => group.posts.length > 0)
 
