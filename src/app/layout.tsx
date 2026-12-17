@@ -9,14 +9,13 @@ import '@/styles/globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 const title = 'Bhavya Kashyap'
-const homeTitle = 'Bhavya Kashyap | Financial infrastructure and enterprise AI'
 const description =
     'Bhavya Kashyap works on financial infrastructure and enterprise AI. She managed platform teams at Chime, including one handling about 13 billion events a day.'
 
 export const metadata: Metadata = {
     metadataBase: new URL(BASE_URL),
     title: {
-        default: homeTitle,
+        default: title,
         template: `%s | ${title}`,
     },
     description,
