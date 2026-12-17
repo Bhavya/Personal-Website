@@ -4,21 +4,48 @@ Bhavya Kashyap's personal website.
 
 ## About
 
-Bhavya has worked across software engineering, product, and engineering leadership, with a focus on infrastructure, platforms, developer systems, and fintech. Her background includes Chime, Cocoon, Amazon, Microsoft, and Facebook.
+Bhavya Kashyap works on financial infrastructure and enterprise AI, and writes about payments and agent authorization in banking. She is based in the San Francisco Bay Area. She founded Democratized AI Foundry, a guide to open-source AI and agent protocols.
 
-She writes about technology, systems, AI, startups, payments, and other subjects she is curious about.
+Her background is in large-scale enterprise platforms. She spent five years at Chime and left in 2026. Most of her time there was in Engineering Services, managing the teams behind the developer tooling, frameworks, and cloud infrastructure used across Chime's engineering organization, including an event pipeline that handled about 13 billion events a day. She also managed teams in Financial Platform and Banking Products.
+
+She worked on storage and file systems in the Windows core operating system at Microsoft, and on platforms for Last Mile and Alexa at Amazon. She has also worked at Cocoon and Facebook.
+
+She studied computer engineering at the University of Waterloo and has an MBA from UC Berkeley Haas. She also invests in early-stage startups through Mithuna Capital.
+
+## Writing on AI agents in financial services
+
+- AI agents are relearning what payments already learned: https://www.bhavyakashyap.com/blog/ai-agents-are-relearning-what-payments-already-learned
+- How Poppy connects agent identity, account authorization and execution: https://www.bhavyakashyap.com/blog/how-poppy-connects-agent-identity-account-authorization-and-execution
+- Banks need shared controls before they give agents more authority: https://www.bhavyakashyap.com/blog/banks-need-to-control-what-their-agents-do-together
+- What should your bank let an AI assistant do on your behalf?: https://www.bhavyakashyap.com/blog/banks-cant-keep-treating-a-customers-agent-as-the-customer
+- Non-autoregressive decision models for agent moderation: https://www.bhavyakashyap.com/blog/non-autoregressive-decision-models-for-agent-moderation
+
+## Writing on enterprise infrastructure
+
+- The control boundary for agents in software delivery: https://www.bhavyakashyap.com/blog/where-i-would-put-an-agent-in-an-argocd-pipeline
+- AppSec is suddenly juicy in the age of AI: https://www.bhavyakashyap.com/blog/appsec-is-suddenly-juicy-in-the-age-of-ai
+- A few Redis anti-patterns I’ve seen in practice: https://www.bhavyakashyap.com/blog/redis-is-fast-until-your-access-pattern-isnt
+- KEDA gets more interesting in the accelerator era: https://www.bhavyakashyap.com/blog/keda-gets-more-interesting-in-the-accelerator-era
+
+## Other work
+
+- Co-inventor on a Microsoft patent filing, Smart Storage Policy: https://patents.google.com/patent/US20180121101A1/en
+- Speaker at the Women in Tech Summit, Mid-Atlantic and Mid-West, 2019
+
+The blog also covers books, culture, and other interests.
 
 ## Main pages
 
-- Home: https://bhavyakashyap.com/
-- Writing: https://bhavyakashyap.com/blog/
-- Links: https://bhavyakashyap.com/links/
+- Home: https://www.bhavyakashyap.com/
+- Writing: https://www.bhavyakashyap.com/blog
+- Links: https://www.bhavyakashyap.com/links
+- LinkedIn: https://www.linkedin.com/in/bhavya-kashyap/
+- Democratized AI Foundry: https://www.daifoundry.com/
 - Mithuna Capital: https://www.mithuna.capital/
-- Settlement: https://www.withsettlement.com/
 - DealMemo: https://trydealmemo.so/
 
 ## Current projects
 
-- Settlement: reliable execution for AI agents that can move money and take real-world actions.
+- Democratized AI Foundry (https://www.daifoundry.com/): a guide to open-source AI and the protocols agents run on.
 - DealMemo (https://trydealmemo.so/): a lightweight diligence tool for angel investors.
 - Embermere: a cosy narrative game about ghosts, small towns, and secrets.

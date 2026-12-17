@@ -99,7 +99,6 @@ The project structure is as follows:
     -   `blog/`: MDX blog posts
     -   `styles/`: Global CSS and Tailwind styles
 -   `CLAUDE.md`: Claude Code configuration and project documentation
--   `PERSONAL_SUMMARY.md`: Comprehensive project and personal summary
 -   `components.json`: shadcn/ui components configuration
 -   `next.config.mjs`: Next.js configuration with static export
 -   `tailwind.config.ts`: Tailwind CSS configuration with custom theme
@@ -111,7 +110,7 @@ This template is optimized for use with [Claude Code](https://claude.ai/code) fo
 
 ### Getting Started with Claude Code
 
-1. **Setup**: Ensure you have `CLAUDE.md` and `PERSONAL_SUMMARY.md` in your project root (both included in this template)
+1. **Setup**: Ensure you have `CLAUDE.md` in your project root (included in this template)
 
 2. **CLAUDE.md**: Contains development commands, project architecture, and guidance for Claude Code:
    - Development commands (`npm run dev`, `npm run build`, etc.)
@@ -119,15 +118,9 @@ This template is optimized for use with [Claude Code](https://claude.ai/code) fo
    - Component patterns and data management approach
    - Blog system configuration
 
-3. **PERSONAL_SUMMARY.md**: Comprehensive personal and professional summary that Claude Code uses to:
-   - Generate relevant content for your pages
-   - Understand your background for consistent messaging
-   - Create appropriate project descriptions and portfolio content
-   - Maintain authentic voice across all sections
-
 ### Customizing Your Website
 
-With these files in place, you can ask Claude Code to:
+With this file in place, you can ask Claude Code to:
 
 - **Update content**: "Update my work experience section with my new role"
 - **Add new pages**: "Create a speaking engagements page"  
@@ -139,9 +132,7 @@ The template's structured data approach (`src/data/*.ts`) makes it easy for Clau
 
 ### Example Claude Code Prompts
 
-- "Update my bio based on the PERSONAL_SUMMARY.md"
 - "Add a new project to my portfolio"
-- "Create a testimonials section using the quotes in PERSONAL_SUMMARY.md"
 - "Update the color scheme to be more professional"
 
 ## Contributing

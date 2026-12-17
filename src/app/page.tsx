@@ -5,12 +5,6 @@ import NextLink from 'next/link'
 
 const currentProjects = [
     {
-        name: 'Settlement',
-        url: 'https://www.withsettlement.com/',
-        description:
-            'I’m exploring what reliable execution should look like when AI agents can move money and take real-world actions.',
-    },
-    {
         name: 'DealMemo',
         url: 'https://trydealmemo.so/',
         description:
@@ -200,20 +194,6 @@ const HomePage = async () => {
                                 </div>
                                 <p className="mt-1 text-sm leading-6 text-muted-foreground">
                                     Women in Tech Summit, Mid-Atlantic and Mid-West, 2019.
-                                </p>
-                            </a>
-
-                            <a
-                                href="https://careers.chime.com/life-at-chime/its-a-chimed-life-meet-bhavya-kashyap/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group block"
-                            >
-                                <div className="font-serif text-xl group-hover:underline group-hover:underline-offset-4">
-                                    Chime profile ↗
-                                </div>
-                                <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                                    A profile about my path through engineering, product, and leadership.
                                 </p>
                             </a>
                         </div>

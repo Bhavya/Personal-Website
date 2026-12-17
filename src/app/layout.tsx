@@ -1,5 +1,5 @@
 import { ThemeProvider } from '@/components/theme-provider'
-import { BASE_URL } from '@/config'
+import { BASE_URL, PERSON_ID } from '@/config'
 import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import { ReactNode } from 'react'
@@ -9,13 +9,14 @@ import '@/styles/globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 const title = 'Bhavya Kashyap'
+const homeTitle = 'Bhavya Kashyap | Financial infrastructure and enterprise AI'
 const description =
-    'Personal site of Bhavya Kashyap. Writing and projects spanning technology, infrastructure, AI, fintech, games, and other interests.'
+    'Bhavya Kashyap works on financial infrastructure and enterprise AI. She managed platform teams at Chime, including one handling about 13 billion events a day.'
 
 export const metadata: Metadata = {
     metadataBase: new URL(BASE_URL),
     title: {
-        default: title,
+        default: homeTitle,
         template: `%s | ${title}`,
     },
     description,
@@ -24,8 +25,11 @@ export const metadata: Metadata = {
     keywords: [
         'Bhavya Kashyap',
         'technology',
-        'engineering leadership',
-        'infrastructure',
+        'San Francisco Bay Area',
+        'enterprise AI',
+        'financial infrastructure',
+        'payments',
+        'AI agents',
         'developer platforms',
         'fintech',
         'AI',
@@ -96,24 +100,59 @@ export const viewport: Viewport = {
 const personStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': PERSON_ID,
     name: 'Bhavya Kashyap',
     url: BASE_URL,
     image: `${BASE_URL}/images/profile.png`,
+    description,
+    disambiguatingDescription:
+        'Works on financial infrastructure and enterprise AI in the San Francisco Bay Area. Spent five years at Chime, mostly managing the platform and infrastructure teams that supported its engineering organization. Previously worked on Windows storage and file systems at Microsoft and on platforms for Last Mile and Alexa at Amazon. Founder of Democratized AI Foundry.',
+    jobTitle: 'Founder, Democratized AI Foundry',
+    homeLocation: {
+        '@type': 'Place',
+        name: 'San Francisco Bay Area, California',
+    },
+    alumniOf: [
+        {
+            '@type': 'CollegeOrUniversity',
+            name: 'University of Waterloo',
+            url: 'https://uwaterloo.ca',
+        },
+        {
+            '@type': 'CollegeOrUniversity',
+            name: 'University of California, Berkeley, Haas School of Business',
+            url: 'https://haas.berkeley.edu',
+        },
+    ],
+    worksFor: [
+        {
+            '@type': 'Organization',
+            name: 'Democratized AI Foundry',
+            url: 'https://www.daifoundry.com/',
+            founder: { '@id': PERSON_ID },
+        },
+        {
+            '@type': 'Organization',
+            name: 'Mithuna Capital',
+            url: 'https://www.mithuna.capital/',
+        },
+    ],
     sameAs: [
         'https://www.linkedin.com/in/bhavya-kashyap/',
         'https://github.com/Bhavya',
         'https://x.com/bhavbhavbhav',
         'https://www.tiktok.com/@madebybhavya',
-        'https://www.mithuna.capital/',
     ],
     knowsAbout: [
-        'Software engineering',
-        'Engineering leadership',
-        'Infrastructure',
-        'Developer platforms',
-        'Fintech',
-        'AI systems',
-        'Startups',
+        'Financial infrastructure',
+        'Enterprise AI',
+        'Enterprise platforms',
+        'Payments',
+        'AI agents in banking',
+        'Agent identity and authorization',
+        'Platform infrastructure',
+        'Distributed systems',
+        'Open-source AI',
     ],
 }
 
