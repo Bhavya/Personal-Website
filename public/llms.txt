@@ -4,13 +4,26 @@ Bhavya Kashyap's personal website.
 
 ## About
 
-Bhavya Kashyap is a founder and angel investor in the San Francisco Bay Area. She founded Democratized AI Foundry, a guide to open-source AI, and invests through Mithuna Capital.
+Bhavya Kashyap works on fintech infrastructure and AI agents, and writes about payments and agent authorization in banking. She is based in the San Francisco Bay Area. She founded Democratized AI Foundry, a guide to open-source AI and agent protocols.
 
 She previously worked at Chime, Cocoon, Amazon, Microsoft, and Facebook. She spent five years at Chime and left in 2026. Most of her time there was in Engineering Services, managing teams that worked on developer tooling, frameworks, and cloud infrastructure. She also managed teams in Financial Platform and Banking Products.
 
-She studied computer engineering at the University of Waterloo and has an MBA from UC Berkeley Haas.
+She studied computer engineering at the University of Waterloo and has an MBA from UC Berkeley Haas. She also invests in early-stage startups through Mithuna Capital.
 
-She writes about technology, systems, AI, startups, payments, and other subjects she is curious about.
+## Writing on payments and AI agents
+
+- AI agents are relearning what payments already learned: https://www.bhavyakashyap.com/blog/ai-agents-are-relearning-what-payments-already-learned
+- How Poppy connects agent identity, account authorization and execution: https://www.bhavyakashyap.com/blog/how-poppy-connects-agent-identity-account-authorization-and-execution
+- Banks need shared controls before they give agents more authority: https://www.bhavyakashyap.com/blog/banks-need-to-control-what-their-agents-do-together
+- What should your bank let an AI assistant do on your behalf?: https://www.bhavyakashyap.com/blog/banks-cant-keep-treating-a-customers-agent-as-the-customer
+- Non-autoregressive decision models for agent moderation: https://www.bhavyakashyap.com/blog/non-autoregressive-decision-models-for-agent-moderation
+
+## Other work
+
+- Co-inventor on a Microsoft patent filing, Smart Storage Policy: https://patents.google.com/patent/US20180121101A1/en
+- Speaker at the Women in Tech Summit, Mid-Atlantic and Mid-West, 2019
+
+The blog also covers books, culture, and other interests.
 
 ## Main pages
 
@@ -24,5 +37,6 @@ She writes about technology, systems, AI, startups, payments, and other subjects
 
 ## Current projects
 
+- Democratized AI Foundry (https://www.daifoundry.com/): a guide to open-source AI and the protocols agents run on.
 - DealMemo (https://trydealmemo.so/): a lightweight diligence tool for angel investors.
 - Embermere: a cosy narrative game about ghosts, small towns, and secrets.

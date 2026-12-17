@@ -5,6 +5,11 @@ import NextLink from 'next/link'
 
 const currentProjects = [
     {
+        name: 'Democratized AI Foundry',
+        url: 'https://www.daifoundry.com/',
+        description: 'I’m putting together a guide to open-source AI and the protocols agents run on.',
+    },
+    {
         name: 'DealMemo',
         url: 'https://trydealmemo.so/',
         description:
@@ -17,8 +22,21 @@ const currentProjects = [
     },
 ]
 
+// Shown first in the Writing section, in this order
+const selectedPosts = [
+    'ai-agents-are-relearning-what-payments-already-learned',
+    'how-poppy-connects-agent-identity-account-authorization-and-execution',
+    'banks-need-to-control-what-their-agents-do-together',
+]
+
 const HomePage = async () => {
-    const posts = (await getBlogList()).slice(0, 3)
+    const allPosts = await getBlogList()
+    const selected = selectedPosts.flatMap((slug) => allPosts.filter((post) => post.slug === slug))
+    const latest = allPosts.filter((post) => !selectedPosts.includes(post.slug)).slice(0, 3)
+    const writing = [
+        { label: 'Payments and AI agents', posts: selected },
+        { label: 'Latest', posts: latest },
+    ].filter((group) => group.posts.length > 0)
 
     return (
         <Layout className="space-y-0">
@@ -133,27 +151,28 @@ const HomePage = async () => {
                 <section className="border-t border-border py-10 md:py-12">
                     <div className="editorial-label mb-5">Writing</div>
                     <div>
-                        {posts.length > 0 ? (
-                            posts.map(({ slug, metadata }) => (
-                                <NextLink
-                                    key={slug}
-                                    href={`/blog/${slug}`}
-                                    className="group grid gap-2 border-t border-border/70 py-5 first:border-t-0 first:pt-0 sm:grid-cols-[1fr_auto] sm:gap-8"
-                                >
-                                    <div>
-                                        <h2 className="font-serif text-xl leading-snug tracking-tight group-hover:underline group-hover:underline-offset-4">
-                                            {metadata.title}
-                                        </h2>
-                                        <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
-                                            {metadata.description}
-                                        </p>
-                                    </div>
-                                    <span className="text-xs text-muted-foreground">Read ↗</span>
-                                </NextLink>
-                            ))
-                        ) : (
-                            <p className="text-sm text-muted-foreground">I’ll put new writing here as I publish it.</p>
-                        )}
+                        {writing.map((group) => (
+                            <div key={group.label} className="pb-6">
+                                <div className="editorial-label mb-4">{group.label}</div>
+                                {group.posts.map(({ slug, metadata }) => (
+                                    <NextLink
+                                        key={slug}
+                                        href={`/blog/${slug}`}
+                                        className="group grid gap-2 border-t border-border/70 py-5 first-of-type:border-t-0 first-of-type:pt-0 sm:grid-cols-[1fr_auto] sm:gap-8"
+                                    >
+                                        <div>
+                                            <h2 className="font-serif text-xl leading-snug tracking-tight group-hover:underline group-hover:underline-offset-4">
+                                                {metadata.title}
+                                            </h2>
+                                            <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
+                                                {metadata.description}
+                                            </p>
+                                        </div>
+                                        <span className="text-xs text-muted-foreground">Read ↗</span>
+                                    </NextLink>
+                                ))}
+                            </div>
+                        ))}
                         <NextLink href="/blog" className="editorial-link mt-5 inline-block text-sm text-muted-foreground">
                             All writing ↗
                         </NextLink>

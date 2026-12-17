@@ -9,13 +9,14 @@ import '@/styles/globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 const title = 'Bhavya Kashyap'
+const homeTitle = 'Bhavya Kashyap | Fintech infrastructure and AI agents'
 const description =
-    'Personal site of Bhavya Kashyap, a founder and angel investor in the San Francisco Bay Area. Writing and projects on fintech infrastructure, AI, books, games, and other interests.'
+    'Bhavya Kashyap writes about fintech infrastructure and AI agents in banking. She founded Democratized AI Foundry and managed infrastructure teams at Chime.'
 
 export const metadata: Metadata = {
     metadataBase: new URL(BASE_URL),
     title: {
-        default: title,
+        default: homeTitle,
         template: `%s | ${title}`,
     },
     description,
@@ -25,8 +26,9 @@ export const metadata: Metadata = {
         'Bhavya Kashyap',
         'technology',
         'San Francisco Bay Area',
-        'angel investor',
         'infrastructure',
+        'payments',
+        'AI agents',
         'developer platforms',
         'fintech',
         'AI',
@@ -103,8 +105,8 @@ const personStructuredData = {
     image: `${BASE_URL}/images/profile.png`,
     description,
     disambiguatingDescription:
-        'Founder of Democratized AI Foundry and angel investor based in the San Francisco Bay Area. Spent five years at Chime, mostly managing platform and infrastructure teams in Engineering Services. Previously at Cocoon, Amazon, Microsoft, and Facebook.',
-    jobTitle: ['Founder', 'Angel investor'],
+        'Works on fintech infrastructure and AI agents in the San Francisco Bay Area. Founder of Democratized AI Foundry. Spent five years at Chime, mostly managing platform and infrastructure teams. Previously at Cocoon, Amazon, Microsoft, and Facebook.',
+    jobTitle: 'Founder, Democratized AI Foundry',
     homeLocation: {
         '@type': 'Place',
         name: 'San Francisco Bay Area, California',
@@ -142,14 +144,12 @@ const personStructuredData = {
     ],
     knowsAbout: [
         'Fintech infrastructure',
-        'Platform infrastructure',
-        'Event pipelines',
-        'Distributed systems',
-        'Developer platforms',
         'Payments',
-        'AI agents',
+        'AI agents in banking',
+        'Agent identity and authorization',
+        'Platform infrastructure',
+        'Distributed systems',
         'Open-source AI',
-        'Angel investing',
     ],
 }
 
